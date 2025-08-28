@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rishikant Wholesale – किराना होलसेल</title>
+  <meta name="description" content="Mainpuri/Etawah क्षेत्र के लिए भरोसेमंद किराना होलसेल सप्लायर – कम दाम, तेजी से डिलीवरी।" />
+  <style>
+    :root{
+      --bg:#0f172a;     /* slate-900 */
+      --card:#0b1226;   /* deep navy */
+      --muted:#94a3b8;  /* slate-400 */
+      --text:#e5e7eb;   /* zinc-200 */
+      --brand:#22c55e;  /* green-500 */
+      --brand-2:#38bdf8;/* sky-400 */
+      --accent:#f59e0b; /* amber-500 */
+      --danger:#ef4444; /* red-500 */
+      --ok:#10b981;     /* emerald-500 */
+      --shadow: 0 20px 40px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:linear-gradient(180deg,#0b1022 0%, #0f172a 50%, #0b1022 100%);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+    a{color:var(--brand-2);text-decoration:none}
+    .container{max-width:1200px;margin:0 auto;padding:24px}
+    header{position:sticky;top:0;z-index:50;background:rgba(11,16,34,.75);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand .logo{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand),#2dd4bf);color:#00140a;font-weight:900;box-shadow:var(--shadow)}
+    .brand h1{font-size:18px;margin:0}
+    .menu{display:flex;gap:14px;flex-wrap:wrap}
+    .menu a{padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+    .menu a:hover{background:rgba(56,189,248,.15);border-color:rgba(56,189,248,.4)}
+
+    .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;padding:40px 0}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .hero .left{padding:32px}
+    .hero h2{font-size:38px;line-height:1.15;margin:0 0 8px}
+    .hero p{color:var(--muted);margin:0 0 16px}
+    .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.4);border-radius:999px;color:#bbf7d0;margin-bottom:12px}
+    .cta{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{padding:12px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:var(--text);cursor:pointer}
+    .btn.primary{background:linear-gradient(135deg,var(--brand),#2dd4bf);border:none;color:#02281a;font-weight:700}
+    .btn.whatsapp{background:linear-gradient(135deg,#25d366,#128c7e);border:none;color:white;font-weight:700}
+    .btn.danger{background:linear-gradient(135deg,#ef4444,#f97316);border:none}
+
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+    .stat{padding:16px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
+
+    .hero .right{position:relative;overflow:hidden}
+    .right .img{
+      aspect-ratio: 4/3; border-radius:var(--radius); background:
+       radial-gradient(1200px 600px at 100% 0%,rgba(56,189,248,.25),transparent 70%),
+       radial-gradient(1000px 800px at 0% 100%,rgba(34,197,94,.25),transparent 70%),
+       url('https://images.unsplash.com/photo-1586201375761-83865001e31b?q=80&w=1400&auto=format&fit=crop');
+      background-size:cover; background-position:center; border:1px solid rgba(255,255,255,.08); box-shadow:var(--shadow);
+    }
+
+    .section{margin:28px 0}
+    .section h3{margin:0 0 12px;font-size:24px}
+
+    .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+    .cat{padding:16px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);text-align:center}
+
+    .catalog{display:grid;grid-template-columns:2fr 1fr;gap:18px}
+    .filters{padding:16px}
+    .search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(148,163,184,.35);background:rgba(255,255,255,.04);color:var(--text)}
+
+    table{width:100%;border-collapse:collapse;border-spacing:0}
+    th,td{padding:12px;border-bottom:1px solid rgba(255,255,255,.08)}
+    th{background:rgba(255,255,255,.06);text-align:left}
+    tr:hover td{background:rgba(56,189,248,.06)}
+
+    .qty{display:flex;align-items:center;gap:6px}
+    .qty input{width:64px;padding:8px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:var(--text)}
+
+    .cart{position:sticky;top:90px;padding:16px}
+    .cart h4{margin:0 0 10px}
+    .cart-list{max-height:340px;overflow:auto;border:1px dashed rgba(255,255,255,.18);border-radius:12px;padding:10px}
+
+    .price-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+
+    .contact{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+    .map{height:260px;border:0;border-radius:14px;filter:grayscale(.2) contrast(1.1)}
+
+    footer{margin-top:30px;padding:20px 0;border-top:1px solid rgba(255,255,255,.06);color:var(--muted)}
+
+    .fab{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:10px}
+    .fab a{display:inline-flex;align-items:center;gap:10px;padding:12px 14px;border-radius:999px;box-shadow:var(--shadow)}
+
+    @media (max-width: 980px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(3,1fr)}
+      .catalog{grid-template-columns:1fr}
+      .contact{grid-template-columns:1fr}
+      .stats{grid-template-columns:1fr 1fr 1fr}
+    }
+    @media (max-width: 560px){
+      .menu{display:none}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .hero h2{font-size:28px}
+      .stats{grid-template-columns:1fr 1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">RW</div>
+        <h1>Rishikant Wholesale</h1>
+      </div>
+      <nav class="menu">
+        <a href="#home">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#catalog">Products</a>
+        <a href="#pricelist">Price List</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home" class="container">
+    <section class="hero">
+      <div class="left card">
+        <span class="badge">✔ भरोसेमंद होलसेल • तेज़ सप्लाई</span>
+        <h2>Mainpuri / Etawah क्षेत्र का आपका भरोसेमंद किराना होलसेल पार्टनर</h2>
+        <p>कम दाम • असली माल • समय पर डिलीवरी • WhatsApp से तुरंत ऑर्डर</p>
+        <div class="cta">
+          <a class="btn primary" href="#pricelist">📄 View Price List</a>
+          <a class="btn whatsapp" id="waQuick" target="_blank">🟢 WhatsApp Order</a>
+        </div>
+        <div class="stats">
+          <div class="stat">🏬 250+ सक्रिय रिटेल पार्टनर</div>
+          <div class="stat">🚚 24–48 घंटे में डिलीवरी</div>
+          <div class="stat">💰 बेस्ट-मार्जिन डील्स</div>
+        </div>
+      </div>
+      <div class="right">
+        <div class="img"></div>
+      </div>
+    </section>
+
+    <section id="categories" class="section">
+      <h3>मुख्य कैटेगरी</h3>
+      <div class="grid">
+        <div class="cat">🍚 चावल</div>
+        <div class="cat">🌾 दालें</div>
+        <div class="cat">🌽 आटा/मैदा</div>
+        <div class="cat">🛢️ तेल</div>
+        <div class="cat">🍪 स्नैक्स</div>
+        <div class="cat">🌶️ मसाले</div>
+      </div>
+    </section>
+
+    <section id="catalog" class="section catalog">
+      <div class="card">
+        <div class="filters">
+          <h3>Products</h3>
+          <input id="search" class="search" placeholder="प्रोडक्ट खोजें (जैसे: मैगी, बासमती)…" />
+        </div>
+        <div style="overflow:auto">
+          <table id="productTable">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Brand</th>
+                <th>Pack</th>
+                <th>Wholesale ₹</th>
+                <th>Qty</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <aside class="card cart">
+        <h4>🧾 Order Cart</h4>
+        <div class="cart-list" id="cartList">(खाली)</div>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn danger" id="clearCart">क्लीयर</button>
+          <a class="btn whatsapp" id="waCart" target="_blank">WhatsApp भेजें</a>
+        </div>
+      </aside>
+    </section>
+
+    <section id="pricelist" class="section card" style="padding:18px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <h3 style="margin:6px 0">📄 Price List</h3>
+        <div class="price-tools">
+          <button class="btn" id="downloadCSV">CSV डाउनलोड</button>
+          <button class="btn" id="downloadPDF">PDF डाउनलोड</button>
+        </div>
+      </div>
+      <div style="overflow:auto">
+        <table id="priceTable">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Item</th>
+              <th>Pack</th>
+              <th>Wholesale ₹</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <small style="color:var(--muted)">*कीमतें दिन-प्रतिदिन बदल सकती हैं। बड़ी मात्रा पर विशेष रेट उपलब्ध।</small>
+    </section>
+
+    <section id="contact" class="section contact">
+      <div class="card" style="padding:16px">
+        <h3>संपर्क करें</h3>
+        <p>Rishikant Wholesale, Karhal • Mainpuri • Uttar Pradesh</p>
+        <p>📞 <a id="phoneLink" href="tel:+910000000000">+91 00000 00000</a> &nbsp; | &nbsp; 🟢 <a id="waLink" target="_blank">WhatsApp</a></p>
+        <form id="inqForm" onsubmit="return sendInquiry(event)">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <input class="search" name="name" placeholder="दुकान/नाम" required>
+            <input class="search" name="phone" placeholder="मोबाइल" required>
+            <input class="search" name="area" placeholder="एरिया/शहर" required>
+            <input class="search" name="items" placeholder="उत्पाद (जैसे: 10 बोरी चावल)" required>
+          </div>
+          <button class="btn primary" style="margin-top:12px">WhatsApp पर भेजें</button>
+        </form>
+      </div>
+      <iframe class="map card" loading="lazy" allowfullscreen
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14234.270869214285!2d79.031!3d27.007!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399c779e76fbc317%3A0x9e0a0d4db842c2a2!2sKarhal%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1700000000000">
+      </iframe>
+    </section>
+
+    <footer class="container">
+      <footer>
+        © <span id="year"></span> Rishikant Wholesale • All rights reserved.
+      </footer>
+    </footer>
+  </main>
+
+  <div class="fab">
+    <a id="fabCall" href="tel:+910000000000" style="background:linear-gradient(135deg,#60a5fa,#2563eb);color:white">📞 Call</a>
+    <a id="fabWA" target="_blank" style="background:linear-gradient(135deg,#25d366,#128c7e);color:white">🟢 WhatsApp</a>
+  </div>
+
+  <script>
+    /* ========= YOUR DETAILS ========= */
+    const BUSINESS = {
+      name: 'Rishikant Wholesale',
+      whatsapp: '+910000000000', // <- यहाँ अपना WhatsApp नंबर डालें (देश कोड सहित)
+      phone: '+910000000000'
+    };
+
+    /* ========= SAMPLE DATA ========= */
+    const PRODUCTS = [
+      {cat:'चावल', item:'India Gate Basmati', brand:'KRBL', pack:'25 kg', price:1180},
+      {cat:'चावल', item:'Shakti Bhog Basmati', brand:'Shakti Bhog', pack:'25 kg', price:1125},
+      {cat:'दालें', item:'Toor Dal', brand:'Regular', pack:'30 kg', price:1980},
+      {cat:'दालें', item:'Chana Dal', brand:'Regular', pack:'30 kg', price:1750},
+      {cat:'आटा/मैदा', item:'Atta Chakki Fresh', brand:'Aashirvaad', pack:'10 kg', price:385},
+      {cat:'आटा/मैदा', item:'Maida', brand:'Regular', pack:'50 kg', price:1480},
+      {cat:'तेल', item:'Refined Soyabean Oil', brand:'Fortune', pack:'1 L x 12', price:1500},
+      {cat:'तेल', item:'Mustard Oil Kachi Ghani', brand:'Fortune', pack:'1 L x 12', price:1680},
+      {cat:'स्नैक्स', item:'Maggie Masala Noodles', brand:'Nestle', pack:'70 g x 96', price:1440},
+      {cat:'मसाले', item:'Haldi Powder', brand:'MDH', pack:'500 g x 20', price:2100},
+    ];
+
+    /* ========= UTIL ========= */
+    const byId = id => document.getElementById(id);
+    const encode = s => encodeURIComponent(s).replace(/%20/g,'+');
+
+    /* ========= YEAR ========= */
+    byId('year').textContent = new Date().getFullYear();
+
+    /* ========= CONTACT LINKS ========= */
+    const waBase = (msg='') => `https://wa.me/${BUSINESS.whatsapp.replace(/[^\d]/g,'')}?text=${encode(msg)}`;
+    const waMsgQuick = 'नमस्ते! मुझे रेट लिस्ट और डिलीवरी जानकारी चाहिए।';
+    const phoneDigits = BUSINESS.phone.replace(/[^\d]/g,'');
+
+    byId('waLink').href = waBase('नमस्ते, मुझे थोक रेट चाहिए।');
+    byId('waQuick').href = waBase(waMsgQuick);
+    byId('fabWA').href = waBase('Hi');
+    byId('phoneLink').href = `tel:${BUSINESS.phone}`;
+    byId('fabCall').href = `tel:${BUSINESS.phone}`;
+
+    /* ========= RENDER PRODUCTS ========= */
+    const tbody = byId('productTable').querySelector('tbody');
+    const priceBody = byId('priceTable').querySelector('tbody');
+
+    function renderTables(list){
+      tbody.innerHTML = '';
+      priceBody.innerHTML = '';
+      list.forEach((p, idx)=>{
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${p.item}</td><td>${p.brand}</td><td>${p.pack}</td><td>₹ ${p.price}</td>
+          <td class="qty"><input type="number" min="1" value="1" id="q${idx}"></td>
+          <td><button class="btn" data-add="${idx}">Add</button></td>`;
+        tbody.appendChild(tr);
+
+        const tr2 = document.createElement('tr');
+        tr2.innerHTML = `<td>${p.cat}</td><td>${p.item} (${p.brand})</td><td>${p.pack}</td><td>₹ ${p.price}</td>`;
+        priceBody.appendChild(tr2);
+      });
+    }
+
+    renderTables(PRODUCTS);
+
+    /* ========= SEARCH ========= */
+    byId('search').addEventListener('input', e=>{
+      const q = e.target.value.toLowerCase();
+      const filtered = PRODUCTS.filter(p =>
+        [p.item,p.brand,p.cat,p.pack].join(' ').toLowerCase().includes(q)
+      );
+      renderTables(filtered);
+    });
+
+    /* ========= CART ========= */
+    let cart = [];
+
+    document.addEventListener('click', (e)=>{
+      const idx = e.target?.dataset?.add;
+      if(idx!==undefined){
+        const i = parseInt(idx,10);
+        const qty = parseInt(byId('q'+i)?.value || '1',10);
+        const item = {...PRODUCTS[i]};
+        const key = item.item+item.pack+item.brand;
+        const found = cart.find(c=>c.key===key);
+        if(found){ found.qty += qty; }
+        else{ cart.push({key, ...item, qty}); }
+        drawCart();
+      }
+    });
+
+    function drawCart(){
+      const box = byId('cartList');
+      if(cart.length===0){ box.textContent='(खाली)'; return; }
+      box.innerHTML = '';
+      cart.forEach((c,i)=>{
+        const row = document.createElement('div');
+        row.style.display='grid';
+        row.style.gridTemplateColumns='1fr auto auto';
+        row.style.gap='8px';
+        row.style.alignItems='center';
+        row.style.padding='6px 0';
+        row.innerHTML = `<div>${c.item} • ${c.pack} • ₹${c.price}</div>
+          <div class="qty"><input type="number" min="1" value="${c.qty}" data-qty="${i}"></div>
+          <button class="btn" data-del="${i}">✕</button>`;
+        box.appendChild(row);
+      });
+      box.querySelectorAll('input[data-qty]').forEach(inp=>{
+        inp.addEventListener('change', ev=>{
+          const i = parseInt(ev.target.dataset.qty,10);
+          cart[i].qty = Math.max(1, parseInt(ev.target.value||'1',10));
+        });
+      });
+      box.querySelectorAll('button[data-del]').forEach(btn=>{
+        btn.addEventListener('click', ev=>{
+          const i = parseInt(ev.target.dataset.del,10);
+          cart.splice(i,1); drawCart();
+        });
+      });
+    }
+
+    byId('clearCart').addEventListener('click',()=>{ cart=[]; drawCart(); });
+
+    function cartToText(){
+      if(cart.length===0) return 'ऑर्डर: (खाली)';
+      const lines = cart.map(c=>`• ${c.item} ${c.pack} x ${c.qty} = ₹${c.price} (प्रति)`);
+      const total = cart.reduce((s,c)=> s + c.price*c.qty, 0);
+      return `ऑर्डर विवरण:\n${lines.join('\n')}\nकुल अनुमानित राशि: ₹${total}`;
+    }
+
+    byId('waCart').addEventListener('click', ev=>{
+      ev.currentTarget.href = waBase(cartToText());
+    });
+
+    /* ========= INQUIRY FORM ========= */
+    function sendInquiry(ev){
+      ev.preventDefault();
+      const fd = new FormData(ev.target);
+      const msg = `Inquiry:\nनाम: ${fd.get('name')}\nमोबाइल: ${fd.get('phone')}\nएरिया: ${fd.get('area')}\nआइटम: ${fd.get('items')}`;
+      window.open(waBase(msg),'_blank');
+      return false;
+    }
+
+    /* ========= DOWNLOADS ========= */
+    function tableToCSV(table){
+      const rows = [...table.querySelectorAll('tr')];
+      return rows.map(r=>[...r.children].map(td=>`"${td.textContent.replace(/"/g,'""').trim()}"`).join(',')).join('\n');
+    }
+
+    byId('downloadCSV').addEventListener('click',()=>{
+      const csv = tableToCSV(byId('priceTable'));
+      const blob = new Blob([csv],{type:'text/csv;charset=utf-8;'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'price-list.csv';
+      a.click();
+    });
+
+    /* Minimal client-side PDF via print() */
+    byId('downloadPDF').addEventListener('click',()=>{
+      const w = window.open('', '', 'width=900,height=700');
+      w.document.write('<html><head><title>Price List</title></head><body>');
+      w.document.write('<h2>Price List – '+BUSINESS.name+'</h2>');
+      w.document.write(byId('priceTable').outerHTML);
+      w.document.write('<p style="font-family:system-ui;color:#666">*Prices subject to change.</p>');
+      w.document.write('</body></html>');
+      w.document.close();
+      w.focus();
+      w.print();
+    });
+  </script>
+</body>
+</html>
+
+
+तैयार! आपके लिए एक फ्री, एक-पेज किराना होलसेल वेबसाइट का पूरा HTML बना दिया है—आप दाईं ओर प्रीव्यू/कोड देख रहे हैं।
+
+इसे इस्तेमाल कैसे करें
+
+1. ऊपर वाले कोड को index.html नाम से सेव करें।
+
+
+2. इसमें सिर्फ अपना WhatsApp/फ़ोन नंबर बदलें:
+
+कोड में BUSINESS.whatsapp और BUSINESS.phone में अपना नंबर (जैसे +91XXXXXXXXXX) डालें।
+
+
+
+3. होस्टिंग के मुफ्त विकल्प:
+
+GitHub Pages, Netlify, या Vercel पर सीधे अपलोड करें (1 फ़ाइल ही काफी है)।
+
+
+
+4. प्राइस लिस्ट में बदलाव:
+
+PRODUCTS नाम की सूची (array) में अपने आइटम/रेट एडिट करें—टेबल, सर्च, CSV/PDF, और WhatsApp ऑर्डर अपने-आप अपडेट हो जाएगा।
+
+
+
+
+क्या-क्या मिला?
+
+सुंदर Hero/बैनर, कैटेगरी, और प्रोडक्ट कैटलॉग (सर्च सहित)
+
+Order Cart: मात्रा चुनें, और एक क्लिक में WhatsApp पर ऑर्डर भेजें
+
+Price List: CSV डाउनलोड + प्रिंटेबल PDF
+
+Contact + Map सेक्शन और फ्लोटिंग Call/WhatsApp बटन
+
+फास्ट, मोबाइल-फ्रेंडली, बिना किसी बैकएंड के
+
+
+अगर आप चाहें तो मैं इसे आपके स्टोर नाम, सही लोकेशन पिन, और आपकी मौजूदा रेट लिस्ट से कस्टमाइज़ करके दूँ। बस अपना WhatsApp नंबर और 10–15 मुख्य प्रोडक्ट की रेट लिस्ट भेज दें—मैं वहीं डाल दूँ।
+
